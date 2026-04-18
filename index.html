@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РИЗ Коммуникации MVP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>РИЗ</h1>
+                <p>Коммуникации завода</p>
+            </div>
+            <div class="quick-stats">
+                <div>
+                    <span class="stat-label">Участие</span>
+                    <span class="stat-value" id="stat-attendance">0%</span>
+                </div>
+                <div>
+                    <span class="stat-label">Грейд</span>
+                    <span class="stat-value" id="stat-grade">Стажер</span>
+                </div>
+                <div>
+                    <span class="stat-label">Баллы</span>
+                    <span class="stat-value" id="stat-points">0</span>
+                </div>
+            </div>
+            <nav class="tabs" id="tabs"></nav>
+        </aside>
+
+        <main class="main-pane">
+            <header class="pane-header">
+                <div>
+                    <h2 id="section-title">Общий чат</h2>
+                    <p id="section-subtitle">Кейс Рыбинского инструментального завода, вход без авторизации</p>
+                </div>
+                <div class="header-badge" id="header-badge">MVP</div>
+            </header>
+
+            <section class="top-widgets">
+                <article class="card mini-card">
+                    <h4>Ваш темп</h4>
+                    <p id="momentum-text" class="muted">Хороший темп: вы активно участвуете.</p>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="points-progress"></div>
+                    </div>
+                    <p class="muted" id="next-grade-hint">До следующего грейда: 0 баллов</p>
+                </article>
+                <article class="card mini-card">
+                    <h4>Быстрые действия</h4>
+                    <div class="quick-actions">
+                        <button type="button" class="ghost quick-btn" data-jump-tab="events">К планерке</button>
+                        <button type="button" class="ghost quick-btn" data-jump-tab="games">К играм</button>
+                        <button type="button" class="ghost quick-btn" data-jump-tab="courses">К курсам</button>
+                    </div>
+                    <p class="muted">Подсказка: пройдите 1 курс и сыграйте 1 игру для ускоренного роста.</p>
+                </article>
+            </section>
+
+            <section class="content-view active" data-view="chats">
+                <div class="chat-layout">
+                    <aside class="chat-list" id="chat-list"></aside>
+                    <section class="chat-feed">
+                        <div class="chat-feed-header">
+                            <h3 id="chat-title">Выберите чат</h3>
+                            <span id="chat-meta">0 сообщений</span>
+                        </div>
+                        <div class="messages" id="messages"></div>
+                        <div class="composer">
+                            <input id="message-input" type="text" placeholder="Написать сообщение в текущий чат...">
+                            <button id="send-message-btn" type="button">Отправить</button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="ideas">
+                <div class="card">
+                    <h3>Предложение идей администрации</h3>
+                    <p class="muted">Идеи можно перевести в формат Q&A после решения администрации.</p>
+                    <div class="input-row">
+                        <input id="idea-input" type="text" placeholder="Например: улучшить маршрут подвозки инструмента в цех №3">
+                        <button id="add-idea-btn" type="button">Добавить идею</button>
+                    </div>
+                    <div id="ideas-list" class="list-stack"></div>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="events">
+                <div class="card">
+                    <h3>Мероприятия завода</h3>
+                    <p class="muted">Участие в мероприятиях влияет на доступ к курсам и рост грейда.</p>
+                    <div id="events-list" class="list-stack"></div>
+                </div>
+                <div class="card">
+                    <h3>Совместные планерки (созвоны)</h3>
+                    <p class="muted">Формат группового созвона с поднятием руки, как в Контур Толк.</p>
+                    <div class="video-call-layout">
+                        <div class="video-preview" id="video-preview">
+                            <video id="camera-stream" autoplay playsinline muted></video>
+                            <div class="video-placeholder" id="video-placeholder">Камера выключена</div>
+                        </div>
+                        <div class="video-indicators">
+                            <span class="icon-badge" id="hand-indicator">✋ Рука не поднята</span>
+                            <span class="icon-badge neutral" id="camera-indicator">📷 Камера выключена</span>
+                        </div>
+                    </div>
+                    <div class="meeting-panel">
+                        <button id="join-meeting-btn" type="button">Подключиться к планерке</button>
+                        <button id="toggle-camera-btn" class="ghost" type="button" disabled>Включить камеру</button>
+                        <button id="raise-hand-btn" class="ghost" type="button" disabled>Поднять руку</button>
+                        <button id="leave-meeting-btn" class="danger" type="button" disabled>Выйти</button>
+                    </div>
+                    <p id="meeting-status" class="status-line">Вы не в созвоне.</p>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="courses">
+                <div class="card">
+                    <h3>Курсы и FAQ</h3>
+                    <p class="muted">Курсы открываются при участии от <strong>60%</strong> в мероприятиях.</p>
+                    <div id="courses-gate" class="gate-note"></div>
+                    <div id="courses-list" class="list-stack"></div>
+                    <h4>Краткие FAQ</h4>
+                    <div id="faq-list" class="faq-list"></div>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="games">
+                <div class="card">
+                    <h3>Игры с заводчанами</h3>
+                    <p class="muted">Неформальные активности для командного духа и доп. баллов.</p>
+                    <div id="games-list" class="list-stack"></div>
+                    <div class="game-preview" id="game-preview">
+                        <h4 id="game-preview-title">Выберите игру</h4>
+                        <p id="game-preview-description" class="muted">Нажмите «Открыть», чтобы посмотреть правила и состав.</p>
+                        <div class="preview-meta" id="game-preview-meta"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="profile">
+                <div class="card profile">
+                    <h3>Профиль рабочего</h3>
+                    <div class="profile-grid">
+                        <div>
+                            <span class="stat-label">Имя</span>
+                            <p id="profile-name">Иван Петров</p>
+                        </div>
+                        <div>
+                            <span class="stat-label">Отдел</span>
+                            <p id="profile-department">Мехобработка</p>
+                        </div>
+                        <div>
+                            <span class="stat-label">Грейд</span>
+                            <p id="profile-grade">Стажер</p>
+                        </div>
+                        <div>
+                            <span class="stat-label">Баллы</span>
+                            <p id="profile-points">0</p>
+                        </div>
+                        <div>
+                            <span class="stat-label">Участие в мероприятиях</span>
+                            <p id="profile-attendance">0%</p>
+                        </div>
+                        <div>
+                            <span class="stat-label">Пройдено курсов</span>
+                            <p id="profile-courses">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="leaderboard">
+                <div class="card">
+                    <h3>Рейтинг сотрудников</h3>
+                    <p class="muted">Топ активности по текущей неделе.</p>
+                    <div id="leaderboard-list" class="list-stack"></div>
+                </div>
+            </section>
+
+            <section class="content-view" data-view="announcements">
+                <div class="card">
+                    <h3>Объявления администрации</h3>
+                    <p class="muted">Важные новости и оперативные обновления.</p>
+                    <div id="announcements-list" class="list-stack"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
